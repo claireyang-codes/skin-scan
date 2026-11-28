@@ -19,6 +19,7 @@ COPY pyproject.toml ./
 # Install uv and dependencies
 RUN pip install --no-cache-dir uv && \
     uv pip install --system -e .
+RUN python -c "import mediapipe as mp; print('VERSION:', getattr(mp, '__version__', 'unknown')); print('PATH:', mp.__file__); print('HAS SOLUTIONS:', hasattr(mp, 'solutions'))"
 
 # Copy application code
 COPY . .
